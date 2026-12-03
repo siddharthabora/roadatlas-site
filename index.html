@@ -67,7 +67,8 @@ section{padding:96px 0}
 .stage{position:relative;container-type:inline-size;aspect-ratio:1100/560}
 .shot{position:absolute;left:0;top:5.36%;width:72.73%;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(4,40,36,.35)}
 .shot img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.arrows,.arrows-m{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.arrows-m{display:none}
 .tag{position:absolute;z-index:3;display:flex;gap:.7cqw;align-items:flex-start;background:rgba(255,255,255,.95);color:var(--ink);border-radius:.8cqw;padding:.75cqw .95cqw .65cqw;font-size:1.22cqw;line-height:1.3;font-weight:600;box-shadow:0 6px 18px rgba(4,40,36,.25)}
 .tag .n{flex:none;width:1.9cqw;height:1.9cqw;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.1cqw;line-height:1}
 .tag b{font-weight:900;color:var(--teal-deep)}
@@ -76,7 +77,6 @@ section{padding:96px 0}
 .t3{left:47.5%;top:61%;width:22.5%}
 .t3 img{margin-top:.6cqw;border-radius:.5cqw;border:1px solid var(--line);width:100%}
 .t4{left:52%;top:15.5%;width:19%}
-.hpin{display:none}
 /* the phone */
 .phone{position:absolute;right:.9%;top:0;width:22.7%;aspect-ratio:250/520;background:#0E1716;border-radius:3.4cqw;padding:1cqw;box-shadow:0 30px 60px rgba(4,40,36,.4);z-index:3;font-size:1.2cqw}
 .screen{width:100%;height:100%;background:#F2F6F5;border-radius:2.6cqw;overflow:hidden;color:var(--ink);display:flex;flex-direction:column}
@@ -100,7 +100,6 @@ section{padding:96px 0}
 .ph-mini{display:flex;gap:.6em;align-items:center;font-size:.78em;line-height:1.3}
 .ph-mini i{flex:none;width:.7em;height:.7em;border-radius:50%}
 .under{position:absolute;right:2.2%;top:95.5%;text-align:center;font-size:1.05cqw;color:var(--teal-deep);font-weight:700;background:rgba(255,255,255,.92);border-radius:999px;padding:.45cqw 1.1cqw .3cqw;z-index:3}
-.legend-list{display:none}
 
 /* why it matters */
 .why{display:grid;grid-template-columns:5fr 7fr;gap:56px}
@@ -199,17 +198,22 @@ footer p{margin:0;max-width:none}
   .stop .pin{top:0;left:4px}
 }
 @media (max-width:760px){
-  .stage{aspect-ratio:auto;container-type:normal}
-  .shot{position:relative;width:100%;top:0}
-  .arrows,.tag{display:none}
-  .hpin{display:grid;position:absolute;z-index:3;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;place-items:center;font-weight:900;font-size:14px;border:2px solid #fff;transform:translate(-50%,-50%)}
-  .phone{position:relative;right:auto;margin:28px auto 0;width:260px;font-size:12px;border-radius:34px;padding:10px}
-  .screen{border-radius:26px}
-  .under{position:static;display:table;margin:12px auto 0;font-size:.85rem;padding:5px 12px 3px}
+  /* stacked composition: label 1, frame with label 2, labels 3 and 4, then the phone */
   .ground{display:none}
-  .stage-wrap{margin-top:32px}
-  .legend-list{display:block;margin:22px 0 0;padding-left:1.4em;color:var(--teal-deep);font-size:.95rem;text-align:left}
-  .legend-list li{margin-bottom:6px}
+  .stage-wrap{margin-top:30px;padding-bottom:40px}
+  .stage{aspect-ratio:400/1060;max-width:460px;margin:0 auto}
+  .arrows{display:none}
+  .arrows-m{display:block}
+  .shot{left:0;top:5.85%;width:100%;border-radius:8px}
+  .tag{font-size:3.4cqw;gap:1.8cqw;padding:2cqw 2.4cqw 1.7cqw;border-radius:2cqw}
+  .tag .n{width:5.2cqw;height:5.2cqw;font-size:3cqw}
+  .t1{left:2%;top:0;width:70%}
+  .t2{left:55%;top:7%;width:43%}
+  .t3{left:2%;top:28.4%;width:58%}
+  .t3 img{margin-top:1.6cqw;border-radius:1.2cqw}
+  .t4{left:63%;top:28.4%;width:35%}
+  .phone{right:auto;left:18.75%;top:49.5%;width:62.5%;font-size:3.3cqw;border-radius:9cqw;padding:2.6cqw}
+  .screen{border-radius:7cqw}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -244,13 +248,23 @@ footer p{margin:0;max-width:none}
   <div class="ground" aria-hidden="true"><svg viewBox="0 0 1600 500" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="0" width="1600" height="500" fill="#CFE6E1"/><polygon points="770,0 830,0 1350,500 250,500" fill="#33403F"/><polygon points="772,0 776,0 300,500 268,500" fill="#EEF5F3"/><polygon points="828,0 824,0 1300,500 1332,500" fill="#EEF5F3"/><polygon points="798.3,4.0 801.7,4.0 801.8,10.3 798.2,10.3" fill="#F2BE22"/><polygon points="798.0,17.2 802.0,17.2 802.1,24.5 797.9,24.5" fill="#F2BE22"/><polygon points="797.7,32.5 802.3,32.5 802.5,41.0 797.5,41.0" fill="#F2BE22"/><polygon points="797.3,50.3 802.7,50.3 802.9,60.0 797.1,60.0" fill="#F2BE22"/><polygon points="796.8,70.8 803.2,70.8 803.4,82.1 796.6,82.1" fill="#F2BE22"/><polygon points="796.3,94.5 803.7,94.5 804.0,107.6 796.0,107.6" fill="#F2BE22"/><polygon points="795.7,122.0 804.3,122.0 804.6,137.2 795.4,137.2" fill="#F2BE22"/><polygon points="795.0,153.8 805.0,153.8 805.4,171.4 794.6,171.4" fill="#F2BE22"/><polygon points="794.2,190.7 805.8,190.7 806.2,211.0 793.8,211.0" fill="#F2BE22"/><polygon points="793.3,233.3 806.7,233.3 807.2,256.8 792.8,256.8" fill="#F2BE22"/><polygon points="792.2,282.7 807.8,282.7 808.4,309.9 791.6,309.9" fill="#F2BE22"/><polygon points="790.9,339.8 809.1,339.8 809.8,371.3 790.2,371.3" fill="#F2BE22"/><polygon points="789.5,405.9 810.5,405.9 811.3,442.3 788.7,442.3" fill="#F2BE22"/><polygon points="787.8,482.4 812.2,482.4 813.1,524.6 786.9,524.6" fill="#F2BE22"/></svg></div>
   <div class="stage-wrap">
     <figure class="stage" aria-label="How Road Atlas works end to end, using patch 0211 from a survey in Sambalpur, Odisha">
-      <div class="shot"><img src="assets/img/hero-poster.jpg" alt="Dashcam view of a road with a yellow box around a dark patch" width="1280" height="720"><span class="hpin" style="left:20%;top:84%">1</span><span class="hpin" style="left:49.9%;top:58%">2</span><span class="hpin" style="left:62%;top:74%">3</span></div>
+      <div class="shot"><img src="assets/img/hero-poster.jpg" alt="Dashcam view of a road with a yellow box around a dark patch" width="1280" height="720"></div>
       <svg class="arrows" viewBox="0 0 1100 560" aria-hidden="true">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker></defs>
         <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" marker-end="url(#ah)" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))">
           <path d="M 300 238 C 335 250 352 268 364 300"/>
           <path d="M 520 372 C 480 372 455 360 438 340"/>
           <path d="M 438 312 C 520 250 640 205 838 205" stroke-dasharray="9 7"/>
+        </g>
+      </svg>
+      <svg class="arrows-m" viewBox="0 0 400 1060" aria-hidden="true">
+        <defs><marker id="ahm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#FFFFFF"/></marker></defs>
+        <g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" marker-end="url(#ahm)" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))">
+          <path d="M 70 56 C 60 120 66 190 78 238"/>
+          <path d="M 262 140 C 250 170 232 188 216 199"/>
+          <path d="M 130 300 C 140 268 165 236 186 222"/>
+          <path d="M 216 214 C 268 236 300 262 312 294" stroke-dasharray="7 6"/>
+          <path d="M 318 392 C 322 440 316 488 300 522" stroke-dasharray="7 6"/>
         </g>
       </svg>
       <div class="tag t1"><span class="n">1</span><span>A phone on the windscreen records <b>video, GPS and motion</b> as the car drives.</span></div>
@@ -276,12 +290,6 @@ footer p{margin:0;max-width:none}
         </div>
       </div>
     </figure>
-    <ol class="legend-list">
-      <li>A phone on the windscreen records video, GPS and motion.</li>
-      <li>The camera flags a possible pothole at 70.34 s.</li>
-      <li>A jolt lands at 73.02 s, inside the window when the wheels cross it.</li>
-      <li>The flag and its evidence go to the engineer.</li>
-    </ol>
   </div>
 </div>
 
