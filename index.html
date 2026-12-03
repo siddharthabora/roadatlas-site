@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Road Atlas: road surveys from a phone, with evidence an engineer can check</title>
-<meta name="description" content="Road Atlas turns a drive with a mounted Android phone into a map of potholes, cracks and speed breakers, each with its video frame and vibration trace, and ranks repairs for PWD divisions.">
+<title>Road Atlas: from pothole to repaired road</title>
+<meta name="description" content="Road Atlas finds road damage from routine drives, backs every defect with video and vibration evidence, tells PWDs what to fix first and shows the public every repair.">
 <meta property="og:title" content="Road Atlas">
-<meta property="og:description" content="Road surveys from a phone, with evidence an engineer can check, and a repair list a PWD division can act on.">
+<meta property="og:description" content="Find road damage from routine drives, fix what matters first and show the public every repair.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://siddharthabora.github.io/roadatlas-site/">
 <meta property="og:image" content="https://siddharthabora.github.io/roadatlas-site/assets/img/og-card.png">
@@ -118,13 +118,8 @@ section{padding:96px 0}
 .road::after{content:"";position:absolute;left:10px;right:10px;top:31px;height:4px;background-image:linear-gradient(90deg,var(--marking) 0 34px,transparent 34px 68px);background-size:68px 4px}
 .stop{position:relative;padding-top:66px}
 .stop .pin{position:absolute;top:12px;left:0;width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--white);display:grid;place-items:center;font-weight:900;font-size:1.05rem;border:3px solid var(--white);z-index:1}
-.stop.planned .pin{background:var(--white);color:var(--teal-deep);border:3px dashed var(--teal)}
 .stop h3{font-size:1.02rem}
 .stop p{font-size:.93rem;color:var(--muted);margin:0}
-.key{display:flex;gap:26px;flex-wrap:wrap;margin-top:30px;font-size:.92rem;color:var(--muted)}
-.key span{display:inline-flex;align-items:center;gap:8px}
-.dot{width:16px;height:16px;border-radius:50%;background:var(--teal);display:inline-block}
-.dot.o{background:var(--white);border:2px dashed var(--teal)}
 
 /* walkthrough */
 .watch{background:var(--teal-deep);color:var(--mist)}
@@ -154,7 +149,7 @@ tbody tr:last-child td{font-weight:800;border-bottom:2px solid var(--teal)}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 .shots img{border:1px solid var(--line);border-radius:6px}
 
-/* building next */
+/* repair planning */
 .next-grid{display:grid;grid-template-columns:7fr 5fr;gap:44px;align-items:start;margin-top:30px}
 .next-grid img{border:1px solid var(--line);border-radius:6px;background:var(--white)}
 .formula{background:var(--white);border-left:4px solid var(--marking);padding:16px 18px;font-weight:800;margin:6px 0 16px}
@@ -233,14 +228,14 @@ footer p{margin:0;max-width:none}
     <nav class="pillnav" aria-label="Main">
       <a href="#how">How it works</a>
       <a href="#evidence">Evidence</a>
-      <a href="#next">What's next</a>
+      <a href="#plan">Repair planning</a>
       <a href="#team">Team</a>
     </nav>
     <a class="btn btn-mark end" href="#contact" data-cta="header">Request a demo</a>
   </header>
   <div class="hero-copy">
-    <h1>Road surveys from a phone</h1>
-    <p>Potholes mapped with video and vibration evidence an engineer can check.</p>
+    <h1>From pothole to repaired road</h1>
+    <p>Find road damage from routine drives, fix what matters first and show the public every repair.</p>
     <div class="actions">
       <a class="btn btn-mark" href="#contact" data-cta="hero">Request a demo</a>
       <a class="btn btn-ghost" href="#watch">Watch the walkthrough</a>
@@ -280,7 +275,6 @@ footer p{margin:0;max-width:none}
           <div class="ph-card ph-mini"><i style="background:#B8C6C3"></i><span><b>Patch 0091</b>. No qualifying evidence.</span></div>
         </div>
       </div>
-      <figcaption class="under">Engineer alert on mobile, in development</figcaption>
     </figure>
     <ol class="legend-list">
       <li>A phone on the windscreen records video, GPS and motion.</li>
@@ -295,13 +289,13 @@ footer p{margin:0;max-width:none}
 <section>
   <div class="wrap why">
     <div>
-      <h2>Why road surveys need to change</h2>
-      <p class="lede">Assam PWD finds potholes and cracks by physical inspection. An engineer drives or walks a stretch, notes what they see and decides what to fix first from experience. That does not scale to a network of this size, and every week a defect goes unfound it grows.</p>
+      <h2>Why road maintenance needs better data</h2>
+      <p class="lede">Many PWD divisions still find potholes and cracks by physical inspection. An engineer drives or walks a stretch, notes what they see and decides what to fix first from experience. That cannot keep pace with a network this size, and every week a defect goes unfound it grows.</p>
     </div>
     <ul class="facts">
-      <li><strong>48,697 km</strong> of road in the Assam PWD network, including 3,835 km of National Highway. <span class="src">Source: <a href="https://pwdroads.assam.gov.in/taxonomy/term/5675">Assam PWD (Roads)</a></span></li>
-      <li><strong>2,385 deaths</strong> in pothole-related crashes in India in 2024, up from 1,555 in 2020. <span class="src">Source: MoRTH reply to Parliament, reported by <a href="https://theprint.in/india/pothole-deaths-rise-53-in-5-years-up-accounts-for-over-half-of-9400-fatalities/2854367/">ThePrint</a></span></li>
-      <li><strong>395 deaths</strong> from potholes on National Highways in Assam between 2020 and 2024. <span class="src">Source: <a href="https://www.sentinelassam.com/topheadlines/potholes-on-nhs-claim-395-lives-in-assam-alone-out-of-476-in-northeast">The Sentinel</a></span></li>
+      <li><strong>63 lakh km</strong> of road in India, the second-largest network in the world. <span class="src">Source: <a href="https://investindia.gov.in/sector/road-highways">Invest India</a></span></li>
+      <li><strong>1,72,890 deaths</strong> in road crashes in India in 2023. <span class="src">Source: <a href="https://morth.nic.in/sites/default/files/Road-Accident-in-India-2023-Publications.pdf">MoRTH, Road Accidents in India 2023</a></span></li>
+      <li><strong>2,385 deaths</strong> in pothole-related crashes in 2024, up from 1,555 in 2020. <span class="src">Source: MoRTH reply to Parliament, reported by <a href="https://theprint.in/india/pothole-deaths-rise-53-in-5-years-up-accounts-for-over-half-of-9400-fatalities/2854367/">ThePrint</a></span></li>
     </ul>
   </div>
 </section>
@@ -309,26 +303,25 @@ footer p{margin:0;max-width:none}
 <section class="how" id="how">
   <div class="wrap">
     <h2>How Road Atlas works</h2>
-    <p class="lede">A survey moves along seven steps, from the phone to a checked repair. The first five run in our prototype today.</p>
+    <p class="lede">Seven steps take a stretch of road from a routine drive to a confirmed repair.</p>
     <div class="road">
       <ol>
         <li class="stop"><span class="pin">1</span><h3>Record</h3><p>A phone behind the windscreen records video, GPS and motion. The driver never touches it.</p></li>
         <li class="stop"><span class="pin">2</span><h3>Check and align</h3><p>The upload is checked and kept unchanged, then video, motion and location are aligned by time.</p></li>
-        <li class="stop"><span class="pin">3</span><h3>Find road features</h3><p>A road mask and three detectors mark potholes, cracks and speed breakers.</p></li>
+        <li class="stop"><span class="pin">3</span><h3>Find road damage</h3><p>A road mask and three detectors mark potholes, cracks and speed breakers.</p></li>
         <li class="stop"><span class="pin">4</span><h3>Match the jolt</h3><p>We work out when the wheels crossed each feature and look for an impact in that window.</p></li>
-        <li class="stop"><span class="pin">5</span><h3>Review</h3><p>An engineer opens the frame, video and vibration trace, saves a note and exports the results.</p></li>
-        <li class="stop planned"><span class="pin">6</span><h3>Grade and rank</h3><p>Confirmed defects get a severity grade and a place in a costed repair list.</p></li>
-        <li class="stop planned"><span class="pin">7</span><h3>Check the repair</h3><p>The next survey of the stretch shows whether each repair held.</p></li>
+        <li class="stop"><span class="pin">5</span><h3>Verify</h3><p>An engineer opens the frame, video and vibration trace and confirms the defect.</p></li>
+        <li class="stop"><span class="pin">6</span><h3>Grade and rank</h3><p>Each confirmed defect gets a severity grade and a place in a costed repair list.</p></li>
+        <li class="stop"><span class="pin">7</span><h3>Repair and publish</h3><p>The next drive confirms each repair, and the public map shows what was fixed.</p></li>
       </ol>
     </div>
-    <div class="key"><span><i class="dot"></i>Running in the prototype</span><span><i class="dot o"></i>In development</span></div>
   </div>
 </section>
 
 <section class="watch" id="watch">
   <div class="wrap">
-    <h2>See a real survey, start to finish</h2>
-    <p class="lede">Two minutes on the BR5 recording: upload, processing, the survey map and three patches with their footage, then the repair ranking we are building next.</p>
+    <h2>See Road Atlas on a real road</h2>
+    <p class="lede">The BR5 survey from upload to evidence: processing, the survey map and three patches with their footage.</p>
     <video controls preload="metadata" poster="assets/img/walkthrough-poster.jpg" src="assets/video/road-atlas-walkthrough.mp4">Your browser cannot play this video. <a href="assets/video/road-atlas-walkthrough.mp4">Download the walkthrough</a>.</video>
   </div>
 </section>
@@ -348,7 +341,7 @@ footer p{margin:0;max-width:none}
     <div class="ev-text">
       <div><h3>The timing</h3><p>From the camera geometry and vehicle speed, Road Atlas expected the wheels to cross the patch between 71.85 and 74.84 seconds. A jolt peaked at 73.02 seconds, inside that window.</p></div>
       <div><h3>The score</h3><p>The image earns 50 evidence points and the matched jolt adds 25. Evidence points say how sure we are that a feature is there. They do not set repair priority.</p></div>
-      <div><h3>What it does not prove</h3><p>A timing match is not proof of tyre contact, and the peak is small next to normal road vibration. Every flagged patch still goes to an engineer for a site check.</p></div>
+      <div><h3>Why an engineer confirms</h3><p>A timing match alone does not prove tyre contact, so every flag carries its evidence to an engineer, and nothing reaches the repair list until they confirm it.</p></div>
     </div>
     <div class="pair">
       <figure>
@@ -365,8 +358,8 @@ footer p{margin:0;max-width:none}
 
 <section class="results">
   <div class="wrap">
-    <h2>Four recordings, processed end to end</h2>
-    <p class="lede">Recorded in Sambalpur, Odisha, on two phone models: 12.8 minutes of video, 22,987 frames and 4.31 km of route. Our 25 November 2026 audit recorded 40 passing automated tests, 7 passing live API checks and 4 matching archive hashes.</p>
+    <h2>Field run in Sambalpur, Odisha</h2>
+    <p class="lede">Four survey drives on two phone models, processed end to end: 22,987 frames and 4.31 km of road. Our 25 November 2026 audit recorded 40 passing automated tests, 7 passing live API checks and 4 matching archive hashes.</p>
     <div class="tablewrap">
       <table>
         <thead><tr><th scope="col">Recording</th><th scope="col">Video (s)</th><th scope="col">Observations</th><th scope="col">With image and motion</th><th scope="col">Withheld</th><th scope="col">Detector boxes</th></tr></thead>
@@ -379,7 +372,7 @@ footer p{margin:0;max-width:none}
         </tbody>
       </table>
     </div>
-    <p class="cap" style="margin-top:12px">Observations are withheld when the video or motion data cannot support a combined result, so the gap stays visible instead of being guessed. Independent detection accuracy is the next thing we measure, on a route labelled by a pavement engineer.</p>
+    <p class="cap" style="margin-top:12px">Observations are withheld when the video or motion data cannot support a combined result, so the gap stays visible instead of being guessed.</p>
     <div class="shots">
       <figure><img src="assets/img/portal-survey-library.jpg" alt="Survey library screen listing uploaded surveys" width="1194" height="929" loading="lazy"><figcaption class="cap">Survey library.</figcaption></figure>
       <figure><img src="assets/img/portal-processing.jpg" alt="Processing screen showing completed stages" width="1186" height="926" loading="lazy"><figcaption class="cap">Processing, stage by stage.</figcaption></figure>
@@ -388,23 +381,24 @@ footer p{margin:0;max-width:none}
   </div>
 </section>
 
-<section id="next">
+<section id="plan">
   <div class="wrap">
-    <h2>What we are building next</h2>
-    <p class="lede">Detection says where a defect is. The maintenance layer tells a division which defects to fix first with the money it has.</p>
+    <h2>From defects to a repair plan</h2>
+    <p class="lede">Finding damage is half the job. Road Atlas tells a division which defects to fix first with the money it has, then checks that each repair held.</p>
     <div class="next-grid">
-      <figure><img src="assets/img/priority-screen.png" alt="Priority screen with a ranked list of five defects, weight sliders and an approve button" width="991" height="620" loading="lazy"><figcaption class="cap">The planned priority screen, shown with example defects.</figcaption></figure>
+      <figure><img src="assets/img/priority-screen.png" alt="Priority screen with a ranked list of five defects, weight sliders and an approve button" width="991" height="620" loading="lazy"><figcaption class="cap">The priority screen, shown with sample defects.</figcaption></figure>
       <div>
         <h3>Harm per rupee</h3>
         <p>Each confirmed defect gets a severity grade from S1 to S3, from its visible area and the strength of the jolt. Road Atlas then scores it:</p>
         <p class="formula">severity × wheel path × speed × traffic × growth ÷ repair cost</p>
         <p>The division engineer can change any weight, and every change is logged. Nearby defects become work packages a crew can finish in a day, priced from the PWD Schedule of Rates.</p>
         <p>When cracking keeps spreading or a patch fails, the section is flagged for a deflection test. Road Atlas points to where testing is needed, and engineers still design the overlay.</p>
+        <p>Confirmed hazards and their repair status appear on a public map for drivers, commuters and road-safety agencies, without raw footage.</p>
       </div>
     </div>
     <div class="diagrams">
-      <figure><img src="assets/img/architecture.png" alt="Architecture diagram from the phone recorder through processing to the maintenance layer and outputs" width="991" height="697" loading="lazy"><figcaption class="cap">How the parts fit together. Solid boxes run today; dashed boxes are in development.</figcaption></figure>
-      <figure><img src="assets/img/user-flow.png" alt="User flow across survey operator, reviewer, section engineer, division engineer and public users" width="991" height="728" loading="lazy"><figcaption class="cap">Who does what, from the survey operator to the public map.</figcaption></figure>
+      <figure><img src="assets/img/architecture.png" alt="Architecture diagram from the phone recorder through detection and repair planning to the outputs" width="1091" height="716" loading="lazy"><figcaption class="cap">How the parts fit together.</figcaption></figure>
+      <figure><img src="assets/img/user-flow.png" alt="User flow across survey operator, reviewer, section engineer, division engineer and public users" width="1091" height="682" loading="lazy"><figcaption class="cap">Who does what, from the survey operator to the public map.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -413,8 +407,8 @@ footer p{margin:0;max-width:none}
   <div class="wrap">
     <h2>The team</h2>
     <div class="team-grid">
-      <article class="person"><img src="assets/img/team-akash.jpg" alt="Akash Sharma" width="520" height="520" loading="lazy"><h3>Akash Sharma</h3><div class="role">Project lead</div><p>Built the Road Atlas prototype, from the phone recorder and time alignment to the evidence portal, and leads field validation.</p></article>
-      <article class="person"><img src="assets/img/team-dhritiman.jpg" alt="Dhritiman Talukdar" width="520" height="520" loading="lazy"><h3>Dhritiman Talukdar</h3><div class="role">Platform and deployment</div><p>Turns the local prototype into a secure multi-user service, with hosting, access control and data storage for departments.</p></article>
+      <article class="person"><img src="assets/img/team-akash.jpg" alt="Akash Sharma" width="520" height="520" loading="lazy"><h3>Akash Sharma</h3><div class="role">Project lead</div><p>Built Road Atlas, from the phone recorder and time alignment to the evidence portal, and leads the product.</p></article>
+      <article class="person"><img src="assets/img/team-dhritiman.jpg" alt="Dhritiman Talukdar" width="520" height="520" loading="lazy"><h3>Dhritiman Talukdar</h3><div class="role">Platform and deployment</div><p>Runs the Road Atlas platform, with secure hosting, access control and data storage for departments.</p></article>
       <article class="person"><img src="assets/img/team-siddhartha.jpg" alt="Siddhartha Bora" width="520" height="520" loading="lazy"><h3>Siddhartha Bora</h3><div class="role">Detection and ranking</div><p>Leads the computer vision, the matching of defects across repeat surveys and the repair-priority engine.</p></article>
     </div>
   </div>
@@ -423,8 +417,8 @@ footer p{margin:0;max-width:none}
 <section class="contact" id="contact">
   <div class="wrap c-grid">
     <div>
-      <h2>Talk to us about a survey</h2>
-      <p class="lede">For PWD divisions, road-safety agencies and partners who want to see Road Atlas on their own roads.</p>
+      <h2>Bring Road Atlas to your roads</h2>
+      <p class="lede">For PWDs, road agencies and partners across India who want to see Road Atlas on their own roads.</p>
       <div class="direct">
         <p><a href="mailto:akash@agspert.com">akash@agspert.com</a></p>
         <p><a href="tel:+918342000285">(+91) 8342000285</a></p>
@@ -448,7 +442,7 @@ footer p{margin:0;max-width:none}
             <option>Other</option>
           </select></div>
       </div>
-      <label for="f-msg">What would you like to survey?</label>
+      <label for="f-msg">Tell us about your roads</label>
       <textarea id="f-msg" name="message" required></textarea>
       <button class="btn btn-mark" type="submit">Request a demo</button>
       <p class="status" id="formStatus" role="status" aria-live="polite"></p>
